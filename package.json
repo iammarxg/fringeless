@@ -41,8 +41,8 @@
     "preact": "^11.2.0",
     "selenium-webdriver": "^4.54.0",
     "typescript": "^7.0.2",
-    "vite": "^8.3.8",
-    "vitest": "^5.1.1",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2",
     "wxt": "^0.21.5"
   }
 }
