@@ -30,7 +30,7 @@ function Page() {
         <div class="lede">
           <p>Fringeless is a free extension that makes web pages easier to read on WOLED and <span class="nb">QD-OLED</span> screens.</p>
           <div class="row">
-            {phone || safari ? <a class="btn primary big" href="#install">How to install</a> : <a class="btn primary big" href={linkFor(me)}>Download for {nameOf(me)}</a>}
+            {phone || safari ? <a class="btn primary big" href="#install">How to install</a> : <a class="btn primary big" href={linkFor(me)}>Get it for {nameOf(me)}</a>}
             {!safari && !has && <button type="button" class="btn big" aria-pressed={on} onClick={() => setOn(!on)}>{on ? 'Turn it off on this page' : 'Try it on this page'}</button>}
           </div>
         </div>

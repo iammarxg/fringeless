@@ -113,17 +113,8 @@ dd b { color: var(--text); font-weight: 600; }
 .limits ul { margin: 0; padding: 0; list-style: none; }
 .limits li { padding-block: 0.9rem; border-top: 1px solid var(--line); max-width: 62ch; }
 
-.tabs { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 2rem; }
-.tabs button { font: inherit; font-size: var(--step-0); font-weight: 550; border: 1px solid transparent; background: none; color: var(--muted); padding: 0.5rem 0.95rem; border-radius: var(--radius-m); cursor: pointer; }
-.tabs button:hover { color: var(--text); }
-.tabs button[aria-selected='true'] { background: var(--accent); color: var(--accent-ink); }
-.steps { counter-reset: s; list-style: none; margin: 0 0 1.75rem; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.25rem, 3vw, 3rem); }
-.steps li { counter-increment: s; display: grid; gap: 0.75rem; align-content: start; justify-items: start; }
-.steps h3::before { content: counter(s) '. '; }
-.copy { display: flex; align-items: center; justify-content: space-between; gap: 0.9rem; font: inherit; font-size: var(--step--1); max-width: 100%; border: 1px solid var(--line-strong); background: var(--bg); color: var(--text); border-radius: var(--radius-m); padding: 0.5rem 0.8rem; min-block-size: 2.25rem; cursor: pointer; }
-.copy:hover { border-color: var(--text); }
-.copy code { font-family: ui-monospace, Consolas, monospace; overflow-wrap: anywhere; text-align: start; }
-.copy span { color: var(--muted); font-weight: 550; }
+.stores { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 4rem); }
+.stores > div { display: grid; grid-template-rows: subgrid; grid-row: span 3; gap: 1rem; justify-items: start; align-items: end; }
 
 .foot { display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: end; padding-block: 3rem; }
 .foot p { font-size: var(--step--1); color: var(--muted); max-width: 60ch; }
@@ -140,7 +131,7 @@ dd b { color: var(--text); font-weight: 600; }
 @media (max-width: 640px) {
   .top { grid-template-columns: 1fr auto; }
   .top nav { grid-column: 1 / -1; grid-row: 2; justify-content: space-between; }
-  .simbar, .two, .steps, .foot { grid-template-columns: minmax(0, 1fr); }
+  .simbar, .two, .stores, .foot { grid-template-columns: minmax(0, 1fr); }
   .result { grid-template-columns: minmax(0, 1fr); }
   .result img { min-height: 0; aspect-ratio: 16 / 9; }
   dl > div { grid-template-columns: minmax(0, 1fr); gap: 0.2rem; }

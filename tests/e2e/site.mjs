@@ -74,8 +74,10 @@ check('result shows a verdict', (await p.ev(`document.querySelector('.result h3'
 await click('See this layout in the simulator'); check('and opens it in the simulator', (await p.ev(`document.querySelector('.simbar .trigger').textContent`)).includes('QD-OLED'));
 await p.ev(`(()=>{const e=document.querySelector('.searchbox input');e.value='zzzz';e.dispatchEvent(new Event('input',{bubbles:true}));return 1})()`); await sleep(200);
 check('unknown model offers a report', (await p.ev(`!!document.querySelector('.results .none a')`)));
-for (const n of ['Firefox', 'Brave', 'Chrome']) { await click(n, '.tabs'); check(`install steps for ${n}`, (await p.ev(`document.querySelector('.steps .copy code').textContent`)).startsWith({ Firefox: 'about:', Brave: 'brave:', Chrome: 'chrome:' }[n])); }
-check('downloads follow the latest release', (await p.ev(`[...document.querySelectorAll('a[href$=".zip"]')].map(a=>a.href)`)).every((h) => /\/releases\/latest\/download\/fringeless-(chrome|firefox)\.zip$/.test(h)) && (await p.ev(`document.querySelectorAll('a[href$=".zip"]').length`)) === 2);
+const CWS = 'https://chromewebstore.google.com/detail/fringeless-clearer-text-f/fbljgalhmgmflgabfnfnhdfkjeninbcj', AMO = 'https://addons.mozilla.org/firefox/addon/fringeless-text-for-oled/';
+check('install links to both stores', (await p.ev(`[...document.querySelectorAll('#install a')].map(a=>a.href).join()`)) === [CWS, AMO].join());
+check('chrome: offers the Chrome Web Store', (await p.ev(`document.querySelector('.lede a').href`)) === CWS);
+check('no zip downloads', (await p.ev(`document.querySelectorAll('a[href$=".zip"]').length`)) === 0);
 check('images have loaded', (await p.ev(`(async()=>{const a=[...document.images];a.forEach(i=>i.loading='eager');await Promise.all(a.map(i=>i.decode().catch(()=>0)));return a.every(i=>i.naturalWidth>0)})()`)));
 check('images and controls have names', (await p.ev(`[...document.querySelectorAll('button,a,input')].filter(e=>!(e.textContent.trim()||e.getAttribute('aria-label')||e.labels?.length)).length`)) === 0);
 await media('dark', false); await p.goto(URL_); await sleep(2400);
@@ -102,7 +104,7 @@ await e.close();
 
 const f = await firefox(null), fp = await f.open(URL_); await sleep(3500);
 check('firefox: simulator runs', await fp.ev(`!!document.querySelector('.stage canvas')&&!document.querySelector('.nogl')`));
-check('firefox: offers the Firefox download', await fp.ev(`document.querySelector('.lede a').textContent.includes('Firefox')&&document.querySelector('.lede a').href.endsWith('-firefox.zip')`));
+check('firefox: offers Firefox Add-ons', (await fp.ev(`document.querySelector('.lede a').textContent+' '+document.querySelector('.lede a').href`)) === 'Get it for Firefox ' + AMO);
 await fp.ev(`(()=>{[...document.querySelectorAll('button')].find(x=>x.textContent==='Try it on this page').click();return 1})()`); await sleep(500);
 check('firefox: the fix applies', /opacity/.test(await fp.ev(`getComputedStyle(document.documentElement).filter`)));
 await fp.ev(`(()=>{document.title='fringeless-lab';return 1})()`); await sleep(400);
